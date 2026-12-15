@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Push Constant</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1>Push Constant</h1>
+<blockquote>核对日期：2026-12-15。</blockquote>
+<p>材质中声明的属性会在每次绘制时通过 push constant 传给着色器，适合传递数量少、每个材质各自不同的数据，例如时间、速度、染色。材质一侧的声明方式见「材质系统」下的「Push Constant」。</p>
+<h2>在着色器中声明</h2>
+<p>用 <code>push_constant</code> 块接收属性，块中的成员与材质属性的对应关系由<strong>声明顺序</strong>决定，与名字无关：</p>
+<pre><code>layout(std430, push_constant) uniform PushConstants {
+    float uTime;     // 第 1 个属性，偏移 0
+    float uSpeed;    // 第 2 个属性，偏移 4
+    float uTintR;    // 第 3 个属性（vec4）的第 1 个分量，偏移 8
+    float uTintG;    // 第 4 个分量，偏移 12
+    float uTintB;    // 第 5 个分量，偏移 16
+    float uTintA;    // 第 6 个分量，偏移 20
+} pc;</code></pre>
+<ul>
+<li><strong>只能写在片元着色器中</strong>：引擎只把属性推送到片元着色器阶段，顶点着色器里读取不到。</li>
+<li><strong>成员全部用标量声明</strong>：引擎按属性顺序紧密排列、不做对齐填充，而着色器块按 std430 规则对齐。vec2、vec3、vec4 属性在块中拆成对应的 float 个数，两者才能逐字节对应。</li>
+<li><strong>内置着色器不含 push constant</strong>：使用属性需要自己编写片元着色器并配置材质，见「Shader 系统」。</li>
+</ul>
+<h2>数据布局</h2>
+<p>每个属性占用的字节数：</p>
+<div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">属性类型</th><th scope="col">字节数</th></tr></thead><tbody>
+<tr><td>int</td><td>4</td></tr>
+<tr><td>float</td><td>4</td></tr>
+<tr><td>vec2</td><td>8</td></tr>
+<tr><td>vec3</td><td>12</td></tr>
+<tr><td>vec4</td><td>16</td></tr>
+</tbody></table></div>
+<p>属性的偏移等于它前面所有属性的字节数之和。例如属性依次为 float、float、vec4 时，总大小为 24 字节：</p>
+<div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">属性</th><th scope="col">偏移</th></tr></thead><tbody>
+<tr><td>uTime（float）</td><td>0 ~ 3</td></tr>
+<tr><td>uSpeed（float）</td><td>4 ~ 7</td></tr>
+<tr><td>uTint（vec4）</td><td>8 ~ 23</td></tr>
+</tbody></table></div>
+<h2>示例</h2>
+<p>片元着色器根据时间和速度控制闪烁，并用染色调整颜色：</p>
+<pre><code>#version 450
+
+layout(location = 0) in vec2 uv;
+layout(location = 1) in vec4 color;
+layout(set = 0, binding = 1) uniform sampler2D baseTexture;
+layout(location = 0) out vec4 outColor;
+
+layout(std430, push_constant) uniform PushConstants {
+    float uTime;
+    float uSpeed;
+    float uTintR;
+    float uTintG;
+    float uTintB;
+    float uTintA;
+} pc;
+
+void main() {
+    vec4 tex = texture(baseTexture, uv);
+    float blink = 0.5 + 0.5 * sin(pc.uTime * pc.uSpeed);
+    vec4 tint = vec4(pc.uTintR, pc.uTintG, pc.uTintB, pc.uTintA);
+    outColor = tex * color * tint;
+    outColor.a *= blink;
+}</code></pre>
+<p>Vulkan 规范只保证 push constant 至少有 128 字节可用，单个材质的属性总大小建议不要超过这个值。</p>
+</div></body></html>

@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AudioAsset 音频资产</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1 id="audioasset-音频资产">AudioAsset 音频资产</h1>
+<blockquote>核对日期：2026-12-13。</blockquote>
+<h2 id="概述">概述</h2>
+<p>AudioAsset 音频资产 的公开接口以下列当前声明为准。相关资产由资源系统加载，组件由节点生命周期管理。</p>
+<h2 id="头文件">头文件</h2>
+<pre><code>#include &quot;core/asset/audio-asset.h&quot;</code></pre>
+<h2>API 与参数说明</h2><div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">接口 / 示例</th><th scope="col">参数与行为</th></tr></thead><tbody><tr><td><code class="api-signature">void create(std::vector&lt;uint8_t&gt; &amp;audioBuffer);</code></td><td>audioBuffer 为编码后的音频字节数组，解码后供音频实例使用。</td></tr><tr><td><code class="api-signature">const float &amp;getDuration();</code><code class="api-example">getDuration();</code></td><td>返回音频时长，单位秒，由采样帧数 / 48000 得出。当前 const float&amp; 签名返回计算临时值，存在悬空引用问题；可使用有效 PCM 数据的帧数推算时长。</td></tr><tr><td><code class="api-signature">const size_t &amp;getTotalSamples();</code><code class="api-example">getTotalSamples();</code></td><td>返回按声道数折算的采样帧数量，不是交错 PCM 数组的 float 总数。当前 const size_t&amp; 签名返回计算临时值，存在悬空引用问题。</td></tr><tr><td><code class="api-signature">bool isValid();</code><code class="api-example">isValid();</code></td><td>返回音频解码数据是否有效；播放前可用于检查资产加载结果。</td></tr><tr><td><code class="api-signature">const std::vector&lt;float&gt;&amp; getPCMData();</code><code class="api-example">getPCMData();</code></td><td>返回浮点交错 PCM 数组的只读引用，顺序为 L、R、L、R…；当前统一双声道、48000 Hz。数据归资产所有，不应在资产销毁后继续保留引用。</td></tr><tr><td><code class="api-signature">void destroy() override;</code><code class="api-example">destroy();</code></td><td>释放当前对象持有的运行资源并执行销毁流程；销毁后不要继续访问该对象。</td></tr></tbody></table></div></div></body></html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>工具 Skill</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1>工具 Skill</h1>
+<blockquote>核对日期：2026-12-15。</blockquote>
+<p>工具 skill 位于 <code>ai/tool</code>，用于制作引擎需要的资源，共 3 个。使用时向 AI 助手说明输入内容和输出位置，助手按 skill 中的工作流程执行，并交付命令或配置、产物位置和检查结果。</p>
+<h2>atlas 图集打包</h2>
+<p>将散图打包为纹理图集：整理打包配置，转换为 Boo Engine 的图集描述，并校验裁剪与资源引用。默认采用禁旋转、透明裁剪、单页输出。</p>
+<div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">文件</th><th scope="col">内容</th></tr></thead><tbody>
+<tr><td><code>resources/workflow.md</code></td><td>打包流程。</td></tr>
+<tr><td><code>resources/format.md</code></td><td>图集格式与兼容性。</td></tr>
+<tr><td><code>resources/pitfalls.md</code></td><td>踩坑记录。</td></tr>
+</tbody></table></div>
+<h2>bm-font 位图字体制作</h2>
+<p>从字体文件或单字图片制作 BMFont 位图字体，维护字符集、字形映射和排版度量，并检查缺字。</p>
+<ul>
+<li><strong>输入</strong>：字体文件或单字图片、目标字符集、生成字号、排版规则及输出位置。</li>
+<li><strong>输出</strong>：字体描述 <code>.fnt</code>、PNG 和预览，<code>.fnt</code> 与 PNG 成对发布。</li>
+<li><strong>默认设置</strong>：白色 RGB、透明背景、单页字库，便于运行时着色。</li>
+</ul>
+<div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">文件</th><th scope="col">内容</th></tr></thead><tbody>
+<tr><td><code>resources/workflow.md</code></td><td>制作流程。</td></tr>
+<tr><td><code>resources/format.md</code></td><td>格式与度量：基线、行高和步进。</td></tr>
+<tr><td><code>resources/pitfalls.md</code></td><td>踩坑记录。</td></tr>
+</tbody></table></div>
+<h2>glsl-to-spv Shader 编译</h2>
+<p>使用随 skill 附带的 glslang，把 GLSL 的 <code>.vert</code> 或 <code>.frag</code> 文件离线编译为 Vulkan SPIR-V，生成或更新着色器旁的 <code>.spv</code> 文件，并在编译失败时给出错误和修复建议。</p>
+<div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">平台</th><th scope="col">编译器</th></tr></thead><tbody>
+<tr><td>Windows</td><td><code>resources/bin/glslangValidator.exe</code></td></tr>
+<tr><td>macOS</td><td><code>resources/bin/glslang</code>，缺少执行位时先执行 <code>chmod +x</code></td></tr>
+</tbody></table></div>
+<p>编译只使用随附的二进制；其他平台或二进制无法启动时，助手会报告实际原因。手动调用编译器的方法见「Shader 系统」。</p>
+</div></body></html>

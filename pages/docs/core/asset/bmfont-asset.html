@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>BMFontAsset 字体资产</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1 id="bmfontasset-字体资产">BMFontAsset 字体资产</h1>
+<blockquote>核对日期：2026-12-13。</blockquote>
+<h2 id="概述">概述</h2>
+<p>BMFontAsset 字体资产 的公开接口以下列当前声明为准。相关资产由资源系统加载，组件由节点生命周期管理。</p>
+<h2 id="头文件">头文件</h2>
+<pre><code>#include &quot;core/asset/bmfont-asset.h&quot;</code></pre>
+<h2>API 与参数说明</h2><div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">接口 / 示例</th><th scope="col">参数与行为</th></tr></thead><tbody><tr><td><code class="api-signature">void create(std::string bmFontContent);</code></td><td>bmFontContent 为 .fnt 文件内容，解析字号、行高、字形与字体页。</td></tr><tr><td><code class="api-signature">const int getFontSize();</code><code class="api-example">getFontSize();</code></td><td>返回位图字体文件记录的原始字号。</td></tr><tr><td><code class="api-signature">BMGlyphData getGlyphData(wchar_t ch);</code></td><td>ch 为待查询的宽字符；返回该字符的字形数据，用于读取图集位置与排版信息。</td></tr><tr><td><code class="api-signature">BMFontPage getPage(int pageId);</code></td><td>pageId 为位图字体的页编号；返回该页引用的纹理资产。</td></tr><tr><td><code class="api-signature">const float getCharWidth(wchar_t ch);</code></td><td>ch 为宽字符；返回该字符在字体数据中的宽度信息。</td></tr><tr><td><code class="api-signature">const float getLineHeight();</code><code class="api-example">getLineHeight();</code></td><td>返回字体文件记录的行高。</td></tr><tr><td><code class="api-signature">void destroy() override;</code><code class="api-example">destroy();</code></td><td>释放当前对象持有的运行资源并执行销毁流程；销毁后不要继续访问该对象。</td></tr></tbody></table></div></div></body></html>

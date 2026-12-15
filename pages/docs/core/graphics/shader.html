@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Shader 系统</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1>Shader 系统</h1>
+<blockquote>核对日期：2026-12-13。</blockquote>
+<h2>概述</h2>
+<p>引擎的着色器链路是 <strong>GLSL 源码 → SPIR-V 字节码 → VkShaderModule</strong>。Vulkan 不直接执行 GLSL 文本，驱动消费的是匹配目标环境的 SPIR-V。<code>ShaderAsset</code> 封装着色器资产（见 <a href="../asset/shader-asset.html">ShaderAsset 着色器资产</a>），分 Vertex 与 Fragment 两个阶段。</p>
+<h2>加载方式</h2>
+<p>引擎只加载预编译的 SPIR-V 字节码，通过 <code>ShaderAsset::create(const std::vector&lt;uint32_t&gt; &amp;data)</code> 创建着色器：</p>
+<ul>
+<li>data 为 SPIR-V 二进制的 uint32_t 字数组，不是文本源码；</li>
+<li>着色器文件为预编译的 .spv / .SPV，由资源系统加载；</li>
+<li>SPIR-V 按 32-bit word 组织，创建 VkShaderModule 时 codeSize 是字节数，常见写法为 <code>words.size() * sizeof(uint32_t)</code>。</li>
+</ul>
+<h2>离线编译</h2>
+<p>引擎只支持离线编译：在开发期把 GLSL 源码编译为 SPIR-V，产物随资源一起发布，运行时只加载预编译结果。有两种方式：</p>
+<ol>
+<li><strong>内置转换 skill</strong>：使用 <code>ai/tool/</code> 目录下内置的转换 skill，把 GLSL 源码转换为 SPIR-V 字节码；</li>
+<li><strong>手动运行编译程序</strong>：手动调用 <code>ai/tool/</code> 目录下的 <code>glslangValidator</code>，逐文件执行编译。</li>
+</ol>
+<h3>手动编译命令</h3>
+<p>macOS / Linux：</p>
+<pre><code>glslangValidator -V -S vert built.vert -o built.vert.spv
+glslangValidator -V -S frag built.frag -o built.frag.spv</code></pre>
+<p>Windows：</p>
+<pre><code>glslangValidator.exe -V -S vert built.vert -o built.vert.spv
+glslangValidator.exe -V -S frag built.frag -o built.frag.spv</code></pre>
+<p>参数说明：</p>
+<ul>
+<li><code>-V</code>：生成 Vulkan 的 SPIR-V 字节码；</li>
+<li><code>-S vert</code> / <code>-S frag</code>：指定着色器阶段，顶点 / 片元；</li>
+<li><code>-o</code>：指定输出的 .spv 文件。</li>
+</ul>
+<p>编译产物 .spv 随资源一起发布，运行时通过 <code>ShaderAsset::create(const std::vector&lt;uint32_t&gt; &amp;data)</code> 加载。</p>
+</div></body></html>

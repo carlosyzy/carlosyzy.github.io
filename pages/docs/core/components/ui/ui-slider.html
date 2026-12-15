@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>UISlider 滑动组件</title><link rel="stylesheet" href="../../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1 id="uislider-滑动组件">UISlider 滑动组件</h1>
+<blockquote>核对日期：2026-12-13。</blockquote>
+<h2 id="概述">概述</h2>
+<p>UISlider 滑动组件 的公开接口以下列当前声明为准。相关资产由资源系统加载，组件由节点生命周期管理。</p>
+<h2 id="头文件">头文件</h2>
+<pre><code>#include &quot;core/components/ui/ui-slider.h&quot;</code></pre>
+<h2>API 与参数说明</h2><div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">接口 / 示例</th><th scope="col">参数与行为</th></tr></thead><tbody><tr><td><code class="api-signature">void setDirection(EUISliderDirection direction);</code></td><td>direction 为 EUISliderDirection，设置滑动轴向。</td></tr><tr><td><code class="api-signature">void setBarNode(std::string childName);</code><code class="api-example">setBarNode(&quot;bar&quot;);</code></td><td>childName 为滑块子节点名称，组件在所属节点下按名称查找该 Node2D。</td></tr><tr><td><code class="api-signature">void setOnProgressChanged(std::function&lt;void(float progress)&gt; callback);</code></td><td>callback 接收 float progress，供滑动进度变化时通知业务。</td></tr><tr><td><code class="api-signature">float getProgress();</code><code class="api-example">getProgress();</code></td><td>返回滑动组件当前进度，范围 0～1。</td></tr><tr><td><code class="api-signature">void setProgress(float progress);</code><code class="api-example">setProgress(0.5f);</code></td><td>progress 为目标进度，输入被限制在 0～1；设置进度并在滑块已就绪时更新滑块位置。</td></tr></tbody></table></div><h2 id="枚举类型">枚举类型</h2>
+<pre><code>enum class EUISliderDirection
+    {
+        Horizontal,
+        Vertical,
+    };</code></pre>
+</div></body></html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Alpha 启动场景</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1 id="alpha-启动场景">Alpha 启动场景</h1>
+<blockquote>核对日期：2026-12-13。</blockquote>
+<h2>概述</h2>
+<p>启动页由引擎管理，无需业务代码干预，启动场景的显示时长完全由项目配置决定。</p>
+<h2>配置设置</h2>
+<p>在 <code>Project/setting.json</code> 中通过 <code>AlphaTime</code> 字段设置启动场景的显示时长，单位秒：</p>
+<pre><code>{
+    "AlphaTime": 3.0
+}</code></pre>
+<p>引擎启动时读取该配置并初始化启动场景，显示指定时长后自动进入主场景。启动页的背景与 Logo 由引擎管理，头文件未提供公开的设置接口，不要调用旧教程中的假定接口。</p>
+</div></body></html>

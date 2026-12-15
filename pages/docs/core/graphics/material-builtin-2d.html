@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>2D 内置材质</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1>2D 内置材质</h1>
+<blockquote>核对日期：2026-12-13。</blockquote>
+<p>引擎在 <code>engine/core/asset/builtin/</code> 下内置了 2D UI 材质与遮罩材质，下面是它们的具体配置说明。</p>
+<h2>内置 UI 材质</h2>
+<p>UISprite 等普通 UI 组件默认使用，通过模板测试与遮罩配合实现裁剪：</p>
+<pre><code>{
+    "layer": 0,                       // 渲染层：0=UI，1=3D
+    "type": 0,                        // 渲染类型：0=Opaque，1=Transparent
+    "vert": "builtin::ui.vert",       // 顶点着色器（内置）
+    "frag": "builtin::ui.frag",       // 片元着色器（内置）
+    "polygonMode": 0,                 // 多边形模式：0=Fill 填充，1=Line 线框
+    "cullMode": 0,                    // 面剔除：0=None，1=Front，2=Back
+    "depthTest": 0,                   // 深度测试开关：0=关，1=开
+    "depthWrite": 0,                  // 深度写入开关：0=关，1=开
+    "depthCompareOp": 7,              // 深度比较操作：7=Always 总是通过
+    "stencilTest": 1,                 // 模板测试开关：0=关，1=开
+    "stencilFrontCompareOp": 5,       // 模板比较（前）：5=Equal 等于
+    "stencilFrontFailOp": 0,          // 模板失败操作（前）：0=Keep 保持
+    "stencilFrontDepthFailOp": 0,     // 模板深度失败（前）：0=Keep 保持
+    "stencilFrontPassOp": 0,          // 模板通过操作（前）：0=Keep 保持
+    "stencilBackCompareOp": 5,        // 模板比较（后）：5=Equal 等于
+    "stencilBackFailOp": 0,           // 模板失败操作（后）：0=Keep 保持
+    "stencilBackDepthFailOp": 0,      // 模板深度失败（后）：0=Keep 保持
+    "stencilBackPassOp": 0,           // 模板通过操作（后）：0=Keep 保持
+    "colorBlend": 1,                  // 颜色混合开关：0=关，1=开
+    "srcColorBlendFactor": 4,         // 颜色混合源因子：4=SrcAlpha
+    "dstColorBlendFactor": 6,         // 颜色混合目标因子：6=OneMinusSrcAlpha
+    "colorBlendOp": 0,                // 颜色混合操作：0=Add 加法
+    "srcAlphaBlendFactor": 0,         // Alpha 混合源因子：0=One
+    "dstAlphaBlendFactor": 6,         // Alpha 混合目标因子：6=OneMinusSrcAlpha
+    "alphaBlendOp": 0,                // Alpha 混合操作：0=Add 加法
+    "properties": [],                 // 着色器属性数组（每项含 name/type/value）
+    "textures": [                     // 纹理槽数组（每项含 name/path）
+        { "name": "mainTexture", "path": "" },   // 主纹理槽
+        { "name": "texture1", "path": "" },      // 纹理槽 1
+        { "name": "texture2", "path": "" }       // 纹理槽 2
+    ]
+}</code></pre>
+<h2>内置遮罩材质</h2>
+<p>UIMask 使用一对材质实现遮罩：<strong>Add 材质</strong>在常规渲染阶段把遮罩区域的模板值 +1，<strong>Sub 材质</strong>在后置渲染阶段把模板值 -1 恢复。两者除 shader 与模板操作外字段相同，均不采样纹理。Add 材质配置如下：</p>
+<pre><code>{
+    "layer": 0,                       // 渲染层：0=UI，1=3D
+    "type": 0,                        // 渲染类型：0=Opaque，1=Transparent
+    "vert": "builtin::ui-mask.vert",  // 顶点着色器（内置遮罩）
+    "frag": "builtin::ui-mask.frag",  // 片元着色器（内置遮罩）
+    "polygonMode": 0,                 // 多边形模式：0=Fill 填充，1=Line 线框
+    "cullMode": 0,                    // 面剔除：0=None，1=Front，2=Back
+    "depthTest": 0,                   // 深度测试开关：0=关，1=开
+    "depthWrite": 0,                  // 深度写入开关：0=关，1=开
+    "depthCompareOp": 7,              // 深度比较操作：7=Always 总是通过
+    "stencilTest": 1,                 // 模板测试开关：0=关，1=开
+    "stencilFrontCompareOp": 7,       // 模板比较（前）：7=Always 总是通过
+    "stencilFrontFailOp": 0,          // 模板失败操作（前）：0=Keep 保持
+    "stencilFrontDepthFailOp": 0,     // 模板深度失败（前）：0=Keep 保持
+    "stencilFrontPassOp": 3,          // 模板通过操作（前）：3=Increment_Add 值+1
+    "stencilBackCompareOp": 7,        // 模板比较（后）：7=Always 总是通过
+    "stencilBackFailOp": 0,           // 模板失败操作（后）：0=Keep 保持
+    "stencilBackDepthFailOp": 0,      // 模板深度失败（后）：0=Keep 保持
+    "stencilBackPassOp": 3,           // 模板通过操作（后）：3=Increment_Add 值+1
+    "colorBlend": 1,                  // 颜色混合开关：0=关，1=开
+    "srcColorBlendFactor": 4,         // 颜色混合源因子：4=SrcAlpha
+    "dstColorBlendFactor": 6,         // 颜色混合目标因子：6=OneMinusSrcAlpha
+    "colorBlendOp": 0,                // 颜色混合操作：0=Add 加法
+    "srcAlphaBlendFactor": 0,         // Alpha 混合源因子：0=One
+    "dstAlphaBlendFactor": 6,         // Alpha 混合目标因子：6=OneMinusSrcAlpha
+    "alphaBlendOp": 0,                // Alpha 混合操作：0=Add 加法
+    "properties": [],                 // 着色器属性数组（遮罩材质为空）
+    "textures": []                    // 纹理槽数组（遮罩材质不采样纹理）
+}</code></pre>
+<p>Sub 材质与 Add 材质相同，仅把 <code>stencilFrontPassOp</code>、<code>stencilBackPassOp</code> 由 <code>3</code>（Increment_Add 值+1）改为 <code>4</code>（Decrement_Subtract 值-1）。</p>
+<h2>遮罩工作原理</h2>
+<ol>
+<li>引擎每帧把模板参考值 <code>StencilRef</code> 归零；</li>
+<li>UIMask 在常规渲染阶段用 <strong>Add 材质</strong>绘制遮罩形状：<code>StencilRef</code> 加 1，遮罩区域内模板值 +1；</li>
+<li>后续 UI 组件用 <strong>UI 材质</strong>：模板比较为 Equal、参考值为当前 <code>StencilRef</code>，只在模板值等于参考值的区域绘制——即遮罩范围内显示；</li>
+<li>UIMask 在后置渲染阶段用 <strong>Sub 材质</strong>再画一次遮罩形状：<code>StencilRef</code> 减 1、模板值 -1，恢复现场，不影响遮罩外的后续渲染；</li>
+<li>多个遮罩嵌套时 <code>StencilRef</code> 逐层累加，内层内容参考值更大，自然形成层级交集。</li>
+</ol>
+</div></body></html>

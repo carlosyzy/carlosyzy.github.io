@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>UIButton 按钮</title><link rel="stylesheet" href="../../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1 id="uibutton-按钮">UIButton 按钮</h1>
+<blockquote>核对日期：2026-12-13。</blockquote>
+<h2 id="概述">概述</h2>
+<p>提供 None、Scale、Image 三种按压反馈；Image 反馈需要 UISprite。通过 setOnClickListener 接收抬起时的点击事件，回调参数为 FNodeTouchEvent&amp;。</p>
+<h2 id="头文件">头文件</h2>
+<pre><code>#include &quot;core/components/ui/ui-button.h&quot;</code></pre>
+<h2>API 与参数说明</h2><div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">接口 / 示例</th><th scope="col">参数与行为</th></tr></thead><tbody><tr><td><code class="api-signature">void setType(EUIButtonType type);</code><code class="api-example">setType(Boo::EUIButtonType::Scale);</code></td><td>type 为 EUIButtonType：None 无视觉反馈，Scale 缩放反馈，Image 切换图片；Image 模式需要 UISprite。</td></tr><tr><td><code class="api-signature">void setNormalScale(float x, float y, float z);</code></td><td>x、y、z 为按钮常态缩放倍数，抬起后恢复到该缩放。</td></tr><tr><td><code class="api-signature">void setPressedScale(float x, float y, float z);</code></td><td>x、y、z 为按钮按下状态的缩放倍数。</td></tr><tr><td><code class="api-signature">void setNormalTexture(std::string texture);</code></td><td>texture 为按钮常态图片的资源路径；配合 Image 反馈模式与 UISprite 使用。</td></tr><tr><td><code class="api-signature">void setPressedTexture(std::string texture);</code></td><td>texture 为按钮按下图片的资源路径；配合 Image 反馈模式与 UISprite 使用。</td></tr><tr><td><code class="api-signature">void setOnClickListener(std::function&lt;void(FNodeTouchEvent &amp;event)&gt; callback);</code></td><td>callback 接收 FNodeTouchEvent&amp;，在按钮有效点击抬起时触发。</td></tr></tbody></table></div><h2 id="枚举类型">枚举类型</h2>
+<pre><code>enum class EUIButtonType
+    {
+        None,
+        Scale,
+        Image,
+    };</code></pre>
+</div></body></html>

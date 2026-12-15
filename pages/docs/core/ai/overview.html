@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Skill 概述</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1>Skill 概述</h1>
+<blockquote>核对日期：2026-12-15。</blockquote>
+<h2>概述</h2>
+<p>引擎的 <code>engine/ai</code> 目录是一套给 AI 编程助手使用的技能（Skill），用来说明 Boo Engine 各项能力的用法。把其中的 skill 交给 AI 助手后，助手可以按里面的说明和示例编写引擎代码、制作资源。</p>
+<p>目录维护两类内容，不维护某个游戏自己的业务规则：</p>
+<ul>
+<li><strong>基础能力</strong>（<code>ai/basic</code>）：按引擎模块划分的 12 个 skill，见「基础 Skill」。</li>
+<li><strong>资源制作工具</strong>（<code>ai/tool</code>）：图集打包、位图字体制作、Shader 编译 3 个 skill，见「工具 Skill」。</li>
+</ul>
+<p>根目录下另有两个总览文件：<code>structure.md</code> 是全部 skill 的导航和目录约定，<code>pitfalls.md</code> 是跨模块的项目约定。</p>
+<h2>目录结构</h2>
+<pre><code>ai/
+├── structure.md          # 技能导航与目录约定
+├── pitfalls.md           # 跨模块的项目约定
+├── basic/                # 引擎基础能力
+│   └── &lt;skill-name&gt;/
+└── tool/                 # 资源制作工具
+    └── &lt;skill-name&gt;/</code></pre>
+<p>每个 skill 是一个独立目录，固定采用以下结构，没有内容的子目录不创建：</p>
+<pre><code>&lt;skill-name&gt;/
+├── SKILL.md          # 必须：name、description、用法、示例与参考链接
+├── examples/         # 输入 / 输出示例
+│   ├── input.md      # 调用代码或工具输入
+│   └── output.md     # 运行结果或工具产物
+├── templates/        # 可复用的模板（.h、.cpp、.json）
+└── resources/        # 参考资料
+    ├── api.md        # 公开接口声明与引擎源码位置
+    ├── &lt;class&gt;.md    # 每个类或资源类型一个文件
+    ├── pitfalls.md   # 本 skill 的踩坑记录
+    └── &lt;专题&gt;.md    # 启动配置、拖尾、虚拟列表等专题</code></pre>
+<h2>在 AI 助手中使用</h2>
+<p>每个 skill 的入口是 <code>SKILL.md</code>。文件开头的 <code>name</code> 是 skill 名称，<code>description</code> 说明它解决什么问题，AI 助手依据这段描述判断什么时候使用该 skill；正文是给助手看的用法、示例和参考链接。</p>
+<p>使用时把需要的 skill 目录加入 AI 助手的技能目录。基础 skill 按模块划分，做某一部分的功能时加载对应的一个或几个即可；工具 skill 在制作对应资源时加载。具体配置方式取决于所用的 AI 助手。</p>
+<h2>使用约定</h2>
+<ul>
+<li><strong>示例资源仅用于演示</strong>：示例中的资源路径只是演示 API 的调用方式，运行时由调用方提供实际资源。</li>
+<li><strong>只调用公开接口</strong>：各 <code>api.md</code> 列出的是业务可以调用的公开接口。下划线开头的、受保护的或仅由引擎调用的接口，统一放在文件末尾的「引擎内部接口」代码块中，业务不要调用。</li>
+<li><strong>已停用的实现不可用</strong>：Profiler、MeshRenderer、SkyComponent、ModelComponent、GroundGrid、SceneAsset 已停用，不能按残留的文件名推断它们可用，详情见各 skill 的踩坑记录。</li>
+<li><strong>目录命名</strong>：目录名统一小写，多个单词用连字符连接；skill 目录名与 <code>name</code> 一致。</li>
+</ul>
+</div></body></html>

@@ -1,124 +1,63 @@
 class DocsPage {
   constructor() {
     this.currentDoc = null;
-    this.expandedItems = new Set();
-    this.init();
-  }
-
-  init() {
-    this.bindEvents();
-    this.loadHomeDoc();
-  }
-
-  bindEvents() {
-    const navMenu = document.getElementById('docsNav');
-    const searchInput = document.getElementById('searchInput');
-
-    if (navMenu) {
-      navMenu.addEventListener('click', (e) => {
-        const expandable = e.target.closest('.nav-expandable');
-        if (expandable) {
-          this.toggleExpandable(expandable);
-          return;
-        }
-
-        const navItem = e.target.closest('.nav-content');
-        if (navItem && navItem.dataset.id) {
-          this.loadDoc(navItem.dataset.id);
-          this.setActiveNavItem(navItem);
-        }
-      });
-    }
-
-    if (searchInput) {
-      searchInput.addEventListener('input', (e) => {
-        this.handleSearch(e.target.value);
-      });
-    }
-  }
-
-  toggleExpandable(element) {
-    const expandKey = element.dataset.expand;
-    const content = document.querySelector(`.expandable-content[data-expand="${expandKey}"]`);
-
-    if (content) {
-      if (this.expandedItems.has(expandKey)) {
-        this.expandedItems.delete(expandKey);
-        element.classList.remove('expanded');
-        content.classList.remove('show');
-      } else {
-        this.expandedItems.add(expandKey);
-        element.classList.add('expanded');
-        content.classList.add('show');
-      }
-    }
-  }
-
-  setActiveNavItem(item) {
-    document.querySelectorAll('.nav-content').forEach(el => {
-      el.classList.remove('active');
+    this.nav = document.getElementById('docsNav');
+    this.items = [...this.nav.querySelectorAll('.nav-content')];
+    this.nav.addEventListener('click', e => {
+      const toggle = e.target.closest('.nav-expandable');
+      if (!toggle) return;
+      const expanded = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.classList.toggle('expanded', expanded);
+      document.getElementById(toggle.getAttribute('aria-controls')).classList.toggle('show', expanded);
     });
-    item.classList.add('active');
+    document.getElementById('searchInput').addEventListener('input', e => this.handleSearch(e.target.value));
+    window.addEventListener('hashchange', () => this.loadSelected());
+    this.loadSelected();
   }
-
-  loadDoc(id) {
-    const contentArea = document.getElementById('docsContent');
-    if (!contentArea) return;
-
-    if (this.currentDoc === id) {
-      return;
+  loadSelected() {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = 'home'; }
+    const selected = this.items.find(item => item.dataset.id === id) || this.items.find(item => item.dataset.id === 'home');
+    this.items.forEach(item => {
+      item.classList.toggle('active', item === selected);
+      if (item === selected) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    });
+    for (let parent = selected.parentElement; parent && parent !== this.nav; parent = parent.parentElement) {
+      if (!parent.classList.contains('expandable-content')) continue;
+      parent.classList.add('show');
+      const toggle = document.querySelector('[aria-controls="' + parent.id + '"]');
+      toggle.classList.add('expanded');
+      toggle.setAttribute('aria-expanded', 'true');
     }
-
-    const contentPath = `../docs/${id}.html`;
-    
+    id = selected.dataset.id;
+    if (this.currentDoc === id) return;
     const iframe = document.createElement('iframe');
-    iframe.src = contentPath;
-    iframe.frameBorder = '0';
-    iframe.style.cssText = 'width: 100%; min-height: calc(100vh - 160px); display: block;';
-
-    contentArea.innerHTML = '';
-    contentArea.appendChild(iframe);
+    iframe.src = id.split('/').map(encodeURIComponent).join('/') + '.html';
+    iframe.title = selected.textContent.trim();
+    document.getElementById('docsContent').replaceChildren(iframe);
     this.currentDoc = id;
   }
-
-  loadHomeDoc() {
-    const firstItem = document.querySelector('.nav-content[data-id="home"]');
-    if (firstItem) {
-      this.loadDoc('home');
-      this.setActiveNavItem(firstItem);
-    }
-  }
-
-  handleSearch(query) {
-    if (!query.trim()) {
-      this.resetNav();
-      return;
-    }
-
-    query = query.toLowerCase();
-    const allItems = document.querySelectorAll('.nav-content');
-
-    allItems.forEach(item => {
-      const text = item.textContent.toLowerCase();
-      const matches = text.includes(query);
-
-      let parent = item.closest('.nav-group');
-      if (parent) {
-        parent.style.display = matches ? 'block' : 'none';
-      }
-    });
-  }
-
-  resetNav() {
-    const groups = document.querySelectorAll('.nav-group');
-    groups.forEach(group => {
-      group.style.display = 'block';
+  handleSearch(value) {
+    const query = value.trim().toLowerCase();
+    this.items.forEach(item => { item.hidden = Boolean(query) && !item.textContent.toLowerCase().includes(query); });
+    this.nav.querySelectorAll('.nav-group').forEach(group => {
+      group.hidden = ![...group.querySelectorAll('.nav-content')].some(item => !item.hidden);
+      group.querySelectorAll('.expandable-content').forEach(content => {
+        const matches = [...content.querySelectorAll('.nav-content')].some(item => !item.hidden);
+        const toggle = document.querySelector('[aria-controls="' + content.id + '"]');
+        toggle.hidden = !matches;
+        content.hidden = !matches;
+        if (query && matches) {
+          content.classList.add('show');
+          toggle.classList.add('expanded');
+          toggle.setAttribute('aria-expanded', 'true');
+        }
+      });
     });
   }
 }
-
 document.addEventListener('DOMContentLoaded', () => {
-  if (document.querySelector('.docs-layout')) {
-    window.docsPage = new DocsPage();
-  }
+  if (document.querySelector('.docs-layout')) window.docsPage = new DocsPage();
 });

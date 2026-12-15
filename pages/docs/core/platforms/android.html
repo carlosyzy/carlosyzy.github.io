@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Android 平台开发指南</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1 id="android-平台开发指南">Android 平台开发指南</h1>
+<blockquote>核对日期：2026-12-13；以当前跨平台模板和 Towers Rising 构建脚本为依据。</blockquote>
+<h2 id="一创建项目">一、创建项目</h2>
+<p>以 Boo-Engine-Template 的跨平台目录为起点，将当前引擎的 <code>engine/</code> 内容放入 <code>Common/engine/</code>，共享业务源码放入 <code>Project/src/</code>。现行模板不再使用旧教程的 <code>template/Windows/</code> 独立项目布局。</p>
+<h2 id="二项目配置">二、项目配置</h2>
+<pre><code>{
+  &quot;BooEngine&quot;: &quot;v1.0.1&quot;,
+  &quot;AlphaTime&quot;: 0.3,
+  &quot;Project&quot;: {
+    &quot;name&quot;: &quot;MyProject&quot;,
+    &quot;uiWidth&quot;: 720,
+    &quot;uiHeight&quot;: 1280,
+    &quot;uiFitMode&quot;: 1,
+    &quot;fps&quot;: 60
+  }
+}</code></pre>
+<p>以上保存为 <code>Project/setting.json</code>；同时准备 <code>Project/icon.png</code> 和 <code>Project/assets/ignore.json</code>。排除配置格式为 <code>{&quot;ignores&quot;: [&quot;images/source/original&quot;]}</code>，路径相对于 assets。<code>uiFitMode</code> 对应 None=0、Width=1、Height=2、Full=3。</p>
+<h2 id="三项目目录结构">三、项目目录结构</h2>
+<pre><code>MyProject/
+  Common/engine/         # 当前引擎源码、头文件和平台库
+  Project/setting.json
+  Project/icon.png
+  Project/assets/ignore.json
+  Project/src/
+  Windows/
+  macOS/
+  Android/
+  HarmonyOS/</code></pre>
+<p>每个平台有独立入口。脚本检查资源配置与图标，按 ignore.json 过滤 assets，再同步到平台运行目录。<code>&lt;项目名&gt;</code> 来自 Project.name；修改名称后重新执行对应平台构建步骤。</p>
+<h2 id="四构建与运行">四、构建与运行</h2>
+<p>需要 Android Studio、配套 SDK/NDK 和 CMake；ABI 与引擎附带库应匹配。</p>
+<pre><code>.\Android\build.bat</code></pre>
+<p>macOS 开发机执行 <code>./Android/build.sh</code>。脚本准备源码链接、资源与图标，随后在 Android Studio 中打开 Android 项目编译运行。资源同步到 <code>Android/app/src/main/assets/&lt;项目名&gt;/</code>；图标覆盖 <code>Android/app/src/main/res/drawable/icon.png</code>。不要直接修改生成的资源副本，资源改动后重新执行脚本。</p>
+<h2 id="五排查">五、排查</h2>
+<p>先检查脚本最后一个 <code>[STEP]</code> 和缺失路径，再检查 Common/engine、平台库、Project 配置及图标。准备资源成功不等于 IDE 编译或真机运行已经通过。</p>
+</div></body></html>

@@ -3,16 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boo Engine - 新一代渲染引擎</title>
-    <link rel="icon" type="image/svg+xml" href="images/icons/cpp.svg">
+    <title>Boo Engine - 二维游戏开发</title>
+    <link rel="icon" type="image/png" href="images/icon.png">
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-    <div class="scanline"></div>
-    <div class="data-stream"></div>
-    <div class="data-stream" style="right: 50px; animation-delay: 0.3s;"></div>
-    <div class="data-stream" style="right: 80px; animation-delay: 0.6s;"></div>
     
     <header class="header">
         <div class="container">
@@ -22,9 +18,9 @@
             </a>
             <nav class="nav" id="mainNav">
                 <a href="index.html" class="nav-link active">首页</a>
-                <a href="pages/docs.html" class="nav-link">文档</a>
-                <a href="pages/history.html" class="nav-link">历史</a>
-                <a href="pages/examples.html" class="nav-link">示例</a>
+                <a href="pages/docs/index.html" class="nav-link">文档</a>
+                <a href="pages/history/index.html" class="nav-link">历史</a>
+                <a href="pages/examples/index.html" class="nav-link">示例</a>
             </nav>
             <button class="mobile-menu-btn" id="mobileMenuBtn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -38,15 +34,15 @@
         <section class="hero-section">
             <div class="container">
                 <div class="hero-content">
+                    <p class="hero-eyebrow">C++ · Vulkan · 跨平台</p>
                     <h1 class="hero-title animate-fade-in-up">
-                        <span class="highlight">下一代</span>渲染引擎
+                        Boo Engine
                     </h1>
                     <p class="hero-subtitle animate-fade-in-up" style="animation-delay: 0.1s">
-                        高性能、跨平台、2D/3D全方位支持，为开发者打造极致的<strong style="color: var(--text-muted); font-weight: 400;">开发</strong>体验
-                    </p>
+                        基于 C++ 与 Vulkan 的游戏引擎，提供二维渲染、界面组件和跨平台开发能力。</p>
                     <div class="hero-buttons animate-fade-in-up" style="animation-delay: 0.2s">
-                        <a href="pages/docs.html" class="btn btn-primary">开始使用</a>
-                        <a href="pages/examples.html" class="btn btn-secondary">查看示例</a>
+                        <a href="pages/docs/index.html" class="btn btn-primary">开始使用</a>
+                        <a href="pages/examples/index.html" class="btn btn-secondary">查看示例</a>
                     </div>
                 </div>
 
@@ -70,14 +66,14 @@
                             <img src="images/icons/cross-platform.svg" alt="跨平台">
                         </div>
                         <div class="stat-value" style="color: var(--color-green);">跨平台</div>
-                        <div class="stat-label">Windows/macOS/Android</div>
+                        <div class="stat-label">Windows/macOS/Android/HarmonyOS</div>
                     </div>
                     <div class="stat-item animate-fade-in-up" style="animation-delay: 0.6s">
                         <div class="stat-icon">
-                            <img src="images/icons/renderer.svg" alt="2D/3D">
+                            <img src="images/icons/renderer.svg" alt="二维渲染">
                         </div>
-                        <div class="stat-value" style="color: var(--color-purple);">2D/3D</div>
-                        <div class="stat-label">双模式渲染</div>
+                        <div class="stat-value" style="color: var(--color-purple);">2D</div>
+                        <div class="stat-label">二维游戏与界面</div>
                     </div>
                 </div>
             </div>
@@ -117,11 +113,11 @@
                         <h3 class="feature-title">Vulkan 渲染管线</h3>
                         <p class="feature-description">
                             基于业界最新的Vulkan图形API，提供底层硬件控制和极致性能。
-                            自定义渲染管线支持PBR、物理光照系统，让您的游戏画面达到主机级品质。
+                            提供 UI 精灵、遮罩、位图文本、粒子与拖尾，支持纹理与图集帧。
                         </p>
                         <ul class="feature-list">
                             <li>低开销图形API</li>
-                            <li>物理渲染系统</li>
+                            <li>UI 粒子与拖尾</li>
                             <li>自定义渲染管线</li>
                         </ul>
                     </div>
@@ -134,26 +130,26 @@
                     <div class="feature-content">
                         <h3 class="feature-title">跨平台支持</h3>
                         <p class="feature-description">
-                            一套代码，多端运行。支持Windows、macOS、Android等主流平台，
+                            一套代码，多端运行。提供 Windows、macOS、Android、HarmonyOS 平台接入，
                             统一的API接口让您专注于业务逻辑，无需担心平台差异。
                         </p>
                         <ul class="feature-list">
                             <li>Windows 10/11</li>
                             <li>macOS (Intel & Apple Silicon)</li>
-                            <li>Android (ARM & x86)</li>
+                            <li>Android（ABI 与平台库匹配）</li><li>HarmonyOS</li>
                         </ul>
                     </div>
                 </div>
 
                 <div class="feature-item reverse animate-fade-in-up" style="animation-delay: 0.4s">
                     <div class="feature-icon">
-                        <img src="images/icons/renderer.svg" alt="2D/3D">
+                        <img src="images/icons/renderer.svg" alt="二维渲染">
                     </div>
                     <div class="feature-content">
-                        <h3 class="feature-title">2D & 3D 渲染引擎</h3>
+                        <h3 class="feature-title">二维渲染与界面组件</h3>
                         <p class="feature-description">
-                            同时支持2D和3D渲染，提供灵活的组件系统。
-                            无论是休闲小应用还是大型项目，Boo Engine都能满足您的需求。
+                            围绕二维场景组织渲染和交互，提供精灵、文本、遮罩、粒子和拖尾。
+                            支持按钮、滑动组件、列表与输入拦截；各组件的使用方式见文档。
                         </p>
                         <ul class="feature-list">
                             <li>统一渲染架构</li>
@@ -171,11 +167,11 @@
                         <h3 class="feature-title">智能资源管理</h3>
                         <p class="feature-description">
                             高效的资源加载和管理系统，支持资源池、内存管理。
-                            支持GLTF、音频、纹理等多种资源格式，简化资源管线。
+                            支持图集、位图字体、JSON、音频和纹理资源，以及批量异步加载。
                         </p>
                         <ul class="feature-list">
                             <li>同步资源加载</li>
-                            <li>自动内存管理</li>
+                            <li>异步任务与回调管理</li>
                             <li>多种格式支持</li>
                         </ul>
                     </div>
@@ -209,8 +205,8 @@
                         访问文档了解如何快速上手，体验Boo Engine的强大功能
                     </p>
                     <div class="cta-buttons">
-                        <a href="pages/docs.html" class="btn btn-primary">阅读文档</a>
-                        <a href="pages/history.html" class="btn btn-secondary">查看更新</a>
+                        <a href="pages/docs/index.html" class="btn btn-primary">阅读文档</a>
+                        <a href="pages/history/index.html" class="btn btn-secondary">查看更新</a>
                     </div>
                 </div>
             </div>
@@ -221,9 +217,9 @@
         <div class="container">
             <div class="footer-links">
                 <a href="index.html">首页</a>
-                <a href="pages/docs.html">文档</a>
-                <a href="pages/history.html">历史</a>
-                <a href="pages/examples.html">示例</a>
+                <a href="pages/docs/index.html">文档</a>
+                <a href="pages/history/index.html">历史</a>
+                <a href="pages/examples/index.html">示例</a>
             </div>
             <p>&copy; 2024 Boo Engine. All rights reserved.</p>
         </div>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Camera 相机组件</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1 id="camera-相机组件">Camera 相机组件</h1>
+<blockquote>核对日期：2026-12-13。</blockquote>
+<h2 id="概述">概述</h2>
+<p>Camera 相机组件 的公开接口以下列当前声明为准。相关资产由资源系统加载，组件由节点生命周期管理。</p>
+<h2 id="头文件">头文件</h2>
+<pre><code>#include &quot;core/renderer/camera.h&quot;</code></pre>
+<h2>API 与参数说明</h2><div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">接口 / 示例</th><th scope="col">参数与行为</th></tr></thead><tbody><tr><td><code class="api-signature">void setPriority(int priority);</code></td><td>priority 为相机渲染优先级，供渲染流程排序使用。</td></tr><tr><td><code class="api-signature">int getPriority();</code><code class="api-example">getPriority();</code></td><td>返回相机渲染优先级。</td></tr><tr><td><code class="api-signature">BooGfx::GfxRendererCamera *getRendererCamera();</code><code class="api-example">getRendererCamera();</code></td><td>返回底层渲染相机指针。</td></tr><tr><td><code class="api-signature">void setGroupIDs(int groupIDs);</code></td><td>groupIDs 为节点分组的位掩码，设置相机可见的分组集合。</td></tr><tr><td><code class="api-signature">void addGroupID(int groupID);</code></td><td>groupID 为分组标记或 ENodeGroup 值，将该组加入相机的可见分组集合。</td></tr><tr><td><code class="api-signature">void addGroupID(ENodeGroup groupID);</code></td><td>groupID 为分组标记或 ENodeGroup 值，将该组加入相机的可见分组集合。</td></tr><tr><td><code class="api-signature">int getGroupIDs();</code><code class="api-example">getGroupIDs();</code></td><td>返回相机当前可见分组的位掩码。</td></tr><tr><td><code class="api-signature">void setProjection(ECameraProjection projection);</code></td><td>projection 为 ECameraProjection，选择相机投影方式。</td></tr><tr><td><code class="api-signature">void resize(const int width, const int height);</code></td><td>width、height 为相机目标尺寸，用于更新对应的投影或渲染数据。</td></tr></tbody></table></div><h2 id="枚举类型">枚举类型</h2>
+<pre><code>enum class ECameraProjection
+    {
+        Ortho,
+        Perspective,
+    };</code></pre>
+</div></body></html>

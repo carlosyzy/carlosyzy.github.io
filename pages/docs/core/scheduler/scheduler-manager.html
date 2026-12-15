@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>SchedulerManager 调度器</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1 id="schedulermanager-调度器">SchedulerManager 调度器</h1>
+<blockquote>核对日期：2026-12-13。</blockquote>
+<h2 id="概述">概述</h2>
+<p>通过 Boo::schedulerManager 注册循环或一次性定时任务；保留返回的 ID，在所属对象不再使用回调时调用 unschedule，避免回调访问已销毁对象。</p>
+<h2 id="头文件">头文件</h2>
+<pre><code>#include &quot;core/scheduler/scheduler-manager.h&quot;</code></pre>
+<h2>API 与参数说明</h2><div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">接口 / 示例</th><th scope="col">参数与行为</th></tr></thead><tbody><tr><td><code class="api-signature">int schedule(std::function&lt;void()&gt; callBack, float interval);</code></td><td>callBack 为循环执行的回调，interval 为执行间隔（秒）；返回任务 ID，所属对象不再使用时调用 unschedule。</td></tr><tr><td><code class="api-signature">int scheduleOnce(std::function&lt;void()&gt; callBack, float interval);</code></td><td>callBack 为一次性回调，interval 为等待时间（秒）；返回任务 ID，可提前调用 unschedule 取消。</td></tr><tr><td><code class="api-signature">void unschedule(int scheduleID);</code><code class="api-example">unschedule(timerId);</code></td><td>scheduleID 为注册定时任务时返回的 ID，移除对应任务。</td></tr></tbody></table></div><h2 id="使用示例取消定时任务">使用示例：取消定时任务</h2>
+<p>示例为集成片段，需要所在页面的头文件与有效的节点/服务上下文。</p>
+<pre><code>int timerId = Boo::schedulerManager-&gt;schedule([]() {
+    // 每秒执行一次业务逻辑。
+}, 1.0f);
+// 所属对象销毁前取消：
+Boo::schedulerManager-&gt;unschedule(timerId);</code></pre>
+</div></body></html>

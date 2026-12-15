@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Push Constant</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1>Push Constant</h1>
+<blockquote>核对日期：2026-12-15。</blockquote>
+<p>材质通过 <code>properties</code> 声明一组属性，引擎在每次绘制该材质时，把这些属性整块推送给片元着色器（push constant）。着色器一侧如何接收见「Shader 系统」下的「Push Constant」。</p>
+<h2>声明属性</h2>
+<p>在材质 JSON 的 <code>properties</code> 数组中声明，每一项包含 name、type、value：</p>
+<pre><code>"properties": [
+    { "name": "uTime",  "type": "float", "value": 0.0 },                 // 初始值 0.0
+    { "name": "uSpeed", "type": "float", "value": 1.0 },                 // 初始值 1.0
+    { "name": "uTint",  "type": "vec4",  "value": [1.0, 1.0, 1.0, 1.0] }  // 初始值白色
+]</code></pre>
+<div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">type</th><th scope="col">value 写法</th></tr></thead><tbody>
+<tr><td>int</td><td>一个整数，如 <code>1</code></td></tr>
+<tr><td>float</td><td>一个小数，如 <code>1.0</code></td></tr>
+<tr><td>vec2</td><td>两个小数组成的数组，如 <code>[1.0, 0.0]</code></td></tr>
+<tr><td>vec3</td><td>三个小数组成的数组，如 <code>[1.0, 0.0, 0.0]</code></td></tr>
+<tr><td>vec4</td><td>四个小数组成的数组，如 <code>[1.0, 1.0, 1.0, 1.0]</code></td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>顺序决定布局</strong>：属性按数组顺序紧密排列，每个属性占用的字节数为 int、float 各 4，vec2 为 8，vec3 为 12，vec4 为 16。着色器中的接收块必须按同样的顺序声明。</li>
+<li><strong>布局变化会生成新的管线</strong>：属性的数量和类型顺序是管线标识的一部分，增删属性或调换顺序后，着色器也要同步修改。</li>
+<li>属性总大小建议不超过 128 字节。</li>
+</ul>
+<h2>运行时修改</h2>
+<p>用 <code>setProperty()</code> 修改属性的值，下一次绘制时生效：</p>
+<pre><code>MaterialAsset *mtl = dynamic_cast&lt;MaterialAsset *&gt;(
+    Boo::assetManager-&gt;getAsset("materials/blink.json"));
+
+mtl-&gt;setProperty("uTime", elapsed);                       // float
+mtl-&gt;setProperty("uTint", 1.0f, 0.5f, 0.5f, 1.0f);         // vec4</code></pre>
+<p>各类型对应的调用方式：</p>
+<div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">type</th><th scope="col">调用</th></tr></thead><tbody>
+<tr><td>int</td><td><code>setProperty(name, 整数)</code></td></tr>
+<tr><td>float</td><td><code>setProperty(name, 小数)</code></td></tr>
+<tr><td>vec2</td><td><code>setProperty(name, x, y)</code></td></tr>
+<tr><td>vec3</td><td><code>setProperty(name, x, y, z)</code></td></tr>
+<tr><td>vec4</td><td><code>setProperty(name, x, y, z, w)</code></td></tr>
+</tbody></table></div>
+<ul>
+<li>只能修改<strong>已经在 JSON 中声明</strong>的属性，传入的 name 和值的类型都要与声明一致，否则不会生效。</li>
+<li>材质没有声明任何属性时，引擎不会推送 push constant。</li>
+</ul>
+</div></body></html>

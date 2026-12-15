@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MeshAsset 网格资产</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1 id="meshasset-网格资产">MeshAsset 网格资产</h1>
+<blockquote>核对日期：2026-12-13。</blockquote>
+<h2 id="概述">概述</h2>
+<p>MeshAsset 网格资产 的公开接口以下列当前声明为准。相关资产由资源系统加载，组件由节点生命周期管理。</p>
+<h2 id="头文件">头文件</h2>
+<pre><code>#include &quot;core/asset/mesh-asset.h&quot;</code></pre>
+<h2>API 与参数说明</h2><div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">接口 / 示例</th><th scope="col">参数与行为</th></tr></thead><tbody><tr><td><code class="api-signature">void create(std::vector&lt;FMeshPrimitive&gt; primitives);</code></td><td>primitives 为子网格几何数据数组，创建对应网格。</td></tr><tr><td><code class="api-signature">void createDynamic(std::vector&lt;FMeshPrimitive&gt; primitives);</code></td><td>使用可更新的数据创建动态资产；后续更新应通过对应的动态更新接口完成。</td></tr><tr><td><code class="api-signature">void updateDynamicSubMesh(int index, FMeshPrimitive &amp;data);</code></td><td>index 为子网格索引，data 为新的几何数据；更新已经创建的动态子网格。</td></tr><tr><td><code class="api-signature">const size_t getSubMeshCount();</code><code class="api-example">getSubMeshCount();</code></td><td>返回网格包含的子网格数量。</td></tr><tr><td><code class="api-signature">BooGfx::GfxMesh *getGfxMesh(int index);</code></td><td>返回底层图形网格对象，供渲染流程使用。</td></tr><tr><td><code class="api-signature">void destroy();</code><code class="api-example">destroy();</code></td><td>释放当前对象持有的运行资源并执行销毁流程；销毁后不要继续访问该对象。</td></tr></tbody></table></div><h2 id="枚举类型">枚举类型</h2>
+<pre><code>enum class EMeshMode
+    {
+        UI = 0,
+        Model = 1,
+    };
+
+enum class EMeshType
+    {
+        Static,
+        Dynamic,
+    };</code></pre>
+</div></body></html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>渲染流程：Vulkan 离屏与上屏</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1>渲染流程：Vulkan 离屏与上屏</h1>
+<blockquote>核对日期：2026-12-13。</blockquote>
+<h2>概述</h2>
+<p>Boo Engine 的图形后端基于 Vulkan。业务代码只描述"画什么"（组件、材质、纹理），引擎负责把场景转换为 GPU 命令并呈现到窗口。引擎支持把画面先绘制到离屏渲染目标（GfxRenderTexture），再把渲染目标作为纹理采样、合成到主屏，最后呈现。</p>
+<h2>先离屏、后上屏的流程</h2>
+<p>完整流程：</p>
+<ol>
+<li><strong>创建离屏目标</strong>：引擎为离屏相机准备颜色附件（可选深度附件）的 Render Pass 与 Framebuffer；</li>
+<li><strong>离屏阶段</strong>：以离屏相机收集对象并录制命令，输出写入离屏纹理而不是交换链图像；</li>
+<li><strong>上屏阶段</strong>：主屏 Render Pass 中，通过 <code>MaterialAsset::setRenderTexture()</code> 把离屏纹理绑定到材质纹理槽，像普通纹理一样采样绘制；</li>
+<li><strong>呈现</strong>：获取交换链图像 → 提交命令 → present 交给呈现引擎。</li>
+</ol>
+<p>典型用途：后处理特效、小地图、多相机合成、编辑器视口。注意事项：</p>
+<ul>
+<li>离屏会增加一次附件读写和相关内存带宽，不是"免费"的画质提升；</li>
+<li>清除操作在 Render Pass 边界做一次即可，不要每个绘制项都带 CLEAR 重复清屏；</li>
+<li>多个离屏目标之间按生产—消费顺序排列，依赖关系要用同步保证，不能只靠相机优先级猜测顺序；</li>
+<li>离屏颜色格式不必与交换链相同，但后续采样与合成必须保持完整的颜色约定。</li>
+</ul>
+</div></body></html>

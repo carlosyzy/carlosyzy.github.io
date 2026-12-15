@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ShaderAsset 着色器资产</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1 id="shaderasset-着色器资产">ShaderAsset 着色器资产</h1>
+<blockquote>核对日期：2026-12-13。</blockquote>
+<h2 id="概述">概述</h2>
+<p>ShaderAsset 着色器资产 的公开接口以下列当前声明为准。相关资产由资源系统加载，组件由节点生命周期管理。</p>
+<h2 id="头文件">头文件</h2>
+<pre><code>#include &quot;core/asset/shader-asset.h&quot;</code></pre>
+<h2>API 与参数说明</h2><div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">接口 / 示例</th><th scope="col">参数与行为</th></tr></thead><tbody><tr><td><code class="api-signature">void create(const EShaderType type, const std::string &amp;glslData, const std::map&lt;std::string, int&gt; &amp;macros);</code></td><td>type、glslData、macros 分别为阶段、源码和宏定义；当前实现已注释，调用不会创建着色器。请使用 SPIR-V 字数组重载。</td></tr><tr><td><code class="api-signature">void create(const std::vector&lt;uint32_t&gt; &amp;data);</code></td><td>data 为 SPIR-V 二进制的 uint32_t 字数组；不是文本源码。创建对应的底层着色器。</td></tr><tr><td><code class="api-signature">void destroy() override;</code><code class="api-example">destroy();</code></td><td>释放当前对象持有的运行资源并执行销毁流程；销毁后不要继续访问该对象。</td></tr></tbody></table></div><h2 id="枚举类型">枚举类型</h2>
+<pre><code>enum class EShaderType:int
+    {
+        Vertex = 0,
+        Fragment = 1,
+    };</code></pre>
+</div></body></html>

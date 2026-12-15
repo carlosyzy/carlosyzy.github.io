@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>JsonAsset JSON 资产</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1 id="jsonasset-json-资产">JsonAsset JSON 资产</h1>
+<blockquote>核对日期：2026-12-13。</blockquote>
+<h2 id="概述">概述</h2>
+<p>JsonAsset JSON 资产 的公开接口以下列当前声明为准。相关资产由资源系统加载，组件由节点生命周期管理。</p>
+<h2 id="头文件">头文件</h2>
+<pre><code>#include &quot;core/asset/json-asset.h&quot;</code></pre>
+<h2>API 与参数说明</h2><div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">接口 / 示例</th><th scope="col">参数与行为</th></tr></thead><tbody><tr><td><code class="api-signature">void create(const std::string &amp;originalData);</code></td><td>originalData 为 JSON 文本，解析后通过 getJson() 读取。</td></tr><tr><td><code class="api-signature">const json&amp; getJson();</code><code class="api-example">getJson();</code></td><td>返回解析后的 JSON 数据，可按配置结构读取字段。</td></tr><tr><td><code class="api-signature">void destroy() override;</code><code class="api-example">destroy();</code></td><td>释放当前对象持有的运行资源并执行销毁流程；销毁后不要继续访问该对象。</td></tr></tbody></table></div></div></body></html>

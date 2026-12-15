@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>材质系统</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1>材质系统</h1>
+<blockquote>核对日期：2026-12-13。</blockquote>
+<h2>概述</h2>
+<p>材质把"用哪个 shader、绑定哪些纹理、传什么参数、以什么渲染状态绘制"组织为一个可复用资产，由 <code>MaterialAsset</code> 承载。渲染组件（如 UISprite）引用材质完成绘制；两百个精灵可以共享同一份材质与纹理，不必各自解码、各自创建 Pipeline。接口明细见 <a href="../asset/material-asset.html">MaterialAsset 材质资产</a>。</p>
+<h2>材质的组成</h2>
+<div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">组成部分</th><th scope="col">说明与对应接口</th></tr></thead><tbody>
+<tr><td>着色器</td><td><code>setVertexShader()</code> / <code>setFragmentShader()</code>，支持 ShaderAsset* 指针或资源路径两种传入方式。</td></tr>
+<tr><td>纹理</td><td><code>setTexture(name, path)</code> 按纹理槽名称绑定 TextureAsset；同一纹理可被多个材质共享。</td></tr>
+<tr><td>离屏纹理</td><td><code>setRenderTexture(name, GfxRenderTexture*)</code> 把离屏渲染目标作为纹理槽绑定，用于后处理与视口合成。</td></tr>
+<tr><td>着色器属性</td><td><code>setProperty(name, value)</code> 支持整数、浮点及二至四分量，对应 shader 中的 uniform。</td></tr>
+<tr><td>UI 专用数据</td><td><code>setUIColor()</code> 设置颜色与透明度；<code>setUIAtlasFrame()</code> 设置图集裁剪的 UV 参数。</td></tr>
+<tr><td>变换矩阵</td><td><code>setModelWorldMatrix()</code> / <code>setModelWorldMatrixIT()</code> 由组件按节点变换自动填充，业务代码一般不直接调用。</td></tr>
+<tr><td>渲染状态</td><td><code>setRenderType()</code> 设置渲染分类；<code>setCullMode()</code> 设置面剔除方式。</td></tr>
+</tbody></table></div>
+<h2>字段说明</h2>
+<div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">字段</th><th scope="col">说明</th></tr></thead><tbody>
+<tr><td>layer</td><td>渲染层，区分 UI 层与模型层。取值对应枚举 <code>ERendererLayer</code>：<br>None: -1，无渲染器层<br>UI: 0，ui 渲染器层<br>Model: 1，模型渲染器层</td></tr>
+<tr><td>type</td><td>渲染类型，区分不透明与透明。取值对应枚举 <code>ERendererType</code>：<br>None: -1，无渲染器类型<br>Opaque: 0，不透明渲染器类型<br>Transparent: 1，透明渲染器类型</td></tr>
+<tr><td>vert / frag</td><td>顶点 / 片元着色器资源路径；<code>builtin::</code> 前缀为引擎内置 shader。</td></tr>
+<tr><td>polygonMode</td><td>多边形绘制模式：<br>Fill: 0，填充<br>Line: 1，线框</td></tr>
+<tr><td>cullMode</td><td>面剔除方式。取值对应枚举 <code>ERendererCullMode</code>：<br>None: 0，无剔除<br>Front: 1，顺时针剔除<br>Back: 2，逆时针剔除</td></tr>
+<tr><td>depthTest / depthWrite</td><td>深度测试 / 深度写入开关。0=关，1=开。</td></tr>
+<tr><td>depthCompareOp</td><td>深度比较操作：<br>Never: 0，从不通过<br>Less: 1，小于<br>LessOrEqual: 2，小于等于<br>Greater: 3，大于<br>GreaterOrEqual: 4，大于等于<br>Equal: 5，等于<br>NotEqual: 6，不等于<br>Always: 7，总是通过</td></tr>
+<tr><td>stencilTest</td><td>模板测试开关。0=关，1=开。</td></tr>
+<tr><td>stencilFront/BackCompareOp</td><td>模板比较操作（前 / 后），取值同 <code>depthCompareOp</code>。</td></tr>
+<tr><td>stencilFront/BackFailOp、DepthFailOp</td><td>模板失败 / 深度失败时的操作：<br>Keep: 0，保持原值<br>Increment_Add: 3，值 +1<br>Decrement_Subtract: 4，值 -1<br>Replace: 5，替换为参考值</td></tr>
+<tr><td>stencilFront/BackPassOp</td><td>模板通过时的操作，取值同上（Keep: 0、Increment_Add: 3、Decrement_Subtract: 4、Replace: 5）。</td></tr>
+<tr><td>colorBlend</td><td>颜色混合开关。0=关，1=开。</td></tr>
+<tr><td>srcColorBlendFactor / dstColorBlendFactor</td><td>颜色混合源 / 目标因子：<br>One: 0<br>Zero: 1<br>SrcColor: 2<br>DstColor: 3<br>SrcAlpha: 4<br>DstAlpha: 5<br>OneMinusSrcAlpha: 6<br>OneMinusDstAlpha: 7</td></tr>
+<tr><td>colorBlendOp / alphaBlendOp</td><td>颜色 / Alpha 混合操作：<br>Add: 0，加法<br>Subtract: 1，减法</td></tr>
+<tr><td>srcAlphaBlendFactor / dstAlphaBlendFactor</td><td>Alpha 混合源 / 目标因子，取值同颜色混合因子。</td></tr>
+<tr><td>properties</td><td>着色器属性数组，每项含 name、type、value。</td></tr>
+<tr><td>textures</td><td>纹理槽数组，每项含 name、path。</td></tr>
+</tbody></table></div>
+</div></body></html>

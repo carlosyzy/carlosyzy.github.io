@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AudioManager 音频管理器</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1 id="audiomanager-音频管理器">AudioManager 音频管理器</h1>
+<blockquote>核对日期：2026-12-13。</blockquote>
+<h2 id="概述">概述</h2>
+<p>通过 Boo::audioManager 使用音频系统。playMusic(path, loop) 返回 AudioMusic*；音乐播放结束后仍需调用 destroy()。playSound(path) 播放一次性音效，不返回音乐实例。</p>
+<h2 id="头文件">头文件</h2>
+<pre><code>#include &quot;core/audio/audio-manager.h&quot;</code></pre>
+<h2>API 与参数说明</h2><div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">接口 / 示例</th><th scope="col">参数与行为</th></tr></thead><tbody><tr><td><code class="api-signature">AudioMusic *playMusic(std::string audioPath, bool loop);</code><code class="api-example">playMusic(&quot;audio/bgm.mp3&quot;, true);</code></td><td>audioPath 为音乐路径，或传入已加载 AudioAsset*；loop 指定是否循环。返回 AudioMusic*，音乐不再使用时调用 destroy()。</td></tr><tr><td><code class="api-signature">AudioMusic *playMusic(AudioAsset *audioAsset, bool loop);</code><code class="api-example">playMusic(audioAsset, true);</code></td><td>audioPath 为音乐路径，或传入已加载 AudioAsset*；loop 指定是否循环。返回 AudioMusic*，音乐不再使用时调用 destroy()。</td></tr><tr><td><code class="api-signature">void playSound(std::string audioPath);</code><code class="api-example">playSound(&quot;audio/click.mp3&quot;);</code></td><td>audioPath 为音效路径，或传入 AudioAsset*；播放一次性音效，无返回值。</td></tr><tr><td><code class="api-signature">void playSound(AudioAsset *audioAsset);</code><code class="api-example">playSound(audioAsset);</code></td><td>audioPath 为音效路径，或传入 AudioAsset*；播放一次性音效，无返回值。</td></tr><tr><td><code class="api-signature">void setVolume(float volume);</code><code class="api-example">setVolume(0.8f);</code></td><td>volume 为音量系数；0 为静音，1 为原始音量。</td></tr><tr><td><code class="api-signature">float getVolume();</code><code class="api-example">getVolume();</code></td><td>返回当前音量系数。</td></tr><tr><td><code class="api-signature">void destroy();</code><code class="api-example">destroy();</code></td><td>释放当前对象持有的运行资源并执行销毁流程；销毁后不要继续访问该对象。</td></tr></tbody></table></div><h2 id="使用示例音乐与一次性音效">使用示例：音乐与一次性音效</h2>
+<p>示例为集成片段，需要所在页面的头文件与有效的节点/服务上下文。</p>
+<pre><code>// 在音频系统初始化后调用，路径替换为项目资源。
+auto* music = Boo::audioManager-&gt;playMusic(&quot;audio/bgm.mp3&quot;, true);
+Boo::audioManager-&gt;playSound(&quot;audio/click.mp3&quot;);
+// 所属场景不再需要音乐时：
+if (music) { music-&gt;destroy(); music = nullptr; }</code></pre>
+</div></body></html>

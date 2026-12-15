@@ -60,8 +60,8 @@ class ExamplesPage {
       thumbnailContent = `
         <div class="video-placeholder">
           <svg viewBox="0 0 64 64" fill="none">
-            <rect x="8" y="12" width="48" height="40" rx="4" stroke="#00d4ff" stroke-width="2"/>
-            <polygon points="26,24 26,40 40,32" fill="#00d4ff"/>
+            <rect x="8" y="12" width="48" height="40" rx="4" stroke="#315fba" stroke-width="2"/>
+            <polygon points="26,24 26,40 40,32" fill="#315fba"/>
           </svg>
         </div>
       `;

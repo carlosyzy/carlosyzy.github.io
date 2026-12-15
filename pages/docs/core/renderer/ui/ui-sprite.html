@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>UISprite UI 精灵组件</title><link rel="stylesheet" href="../../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1 id="uisprite-ui-精灵组件">UISprite UI 精灵组件</h1>
+<blockquote>核对日期：2026-12-13。</blockquote>
+<h2 id="概述">概述</h2>
+<p>支持同步/异步纹理、Atlas 图集帧、颜色和透明度。ESizeMode::Raw 使用原图尺寸，Custom 使用节点尺寸。当前 setTexture 只接受路径或 TextureAsset*，旧的命名纹理槽重载已不适用。无需为普通精灵手动提供自定义材质。</p>
+<h2 id="头文件">头文件</h2>
+<pre><code>#include &quot;core/renderer/ui/ui-sprite.h&quot;</code></pre>
+<h2>API 与参数说明</h2><div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">接口 / 示例</th><th scope="col">参数与行为</th></tr></thead><tbody><tr><td><code class="api-signature">void setColor(Color &amp;color);</code></td><td>color 为 Color 对象引用，读取其 RGBA 分量后应用到组件。</td></tr><tr><td><code class="api-signature">void setColor(std::string color);</code></td><td>color 为颜色字符串，例如 &quot;#FF0000&quot;，解析后应用到组件。</td></tr><tr><td><code class="api-signature">void setAlpha(float alpha);</code><code class="api-example">setAlpha(0.5f);</code></td><td>alpha 为透明度，0 表示完全透明，1 表示完全不透明。</td></tr><tr><td><code class="api-signature">void setColor(float r, float g, float b, float a);</code><code class="api-example">setColor(1.0f, 1.0f, 1.0f, 0.5f);</code></td><td>r、g、b、a 分别为红、绿、蓝和透明度，分量按 0～1 使用。</td></tr><tr><td><code class="api-signature">void setSizeMode(ESizeMode sizeMode);</code><code class="api-example">setSizeMode(Boo::ESizeMode::Custom);</code></td><td>sizeMode 为 ESizeMode：Raw 使用原始图片尺寸并锁定尺寸，Custom 使用 Node2D 的自定义尺寸。</td></tr><tr><td><code class="api-signature">void setTexture(std::string path);</code><code class="api-example">setTexture(&quot;images/icon.png&quot;);</code></td><td>path / texture 为相对于 assets 的图片路径，同步获取并应用纹理。</td></tr><tr><td><code class="api-signature">void setTexture(TextureAsset *texture);</code></td><td>texture 为已有 TextureAsset*，应用该纹理。</td></tr><tr><td><code class="api-signature">void setTextureAsync(std::string path);</code><code class="api-example">setTextureAsync(&quot;images/icon.png&quot;);</code></td><td>path 为纹理路径；异步获取纹理后应用到组件。组件会清理不再使用的异步回调。</td></tr><tr><td><code class="api-signature">void setAtlasFrame(std::string path, std::string frameName);</code><code class="api-example">setAtlasFrame(&quot;images/ui.atlas&quot;, &quot;button&quot;);</code></td><td>设置图集帧：path / atlas 指定图集，frameName 指定导出的帧名称；指针重载使用已有 AtlasAsset。</td></tr><tr><td><code class="api-signature">void setAtlasFrame(AtlasAsset *atlas, std::string frameName);</code></td><td>设置图集帧：path / atlas 指定图集，frameName 指定导出的帧名称；指针重载使用已有 AtlasAsset。</td></tr><tr><td><code class="api-signature">void setAtlasFrameAsync(std::string path, std::string frameName);</code><code class="api-example">setAtlasFrameAsync(&quot;images/ui.atlas&quot;, &quot;button&quot;);</code></td><td>path 为图集路径，frameName 为帧名；异步加载图集并在完成后应用对应帧。</td></tr><tr><td><code class="api-signature">void setMaterial(std::string material);</code></td><td>设置组件使用的材质；字符串为材质资产路径，MaterialAsset* 重载使用已有材质对象。</td></tr><tr><td><code class="api-signature">void setMaterial(MaterialAsset *material);</code></td><td>设置组件使用的材质；字符串为材质资产路径，MaterialAsset* 重载使用已有材质对象。</td></tr><tr><td><code class="api-signature">MaterialAsset *getMaterial();</code><code class="api-example">getMaterial();</code></td><td>返回当前组件使用的材质资产指针。</td></tr></tbody></table></div><h2 id="使用示例精灵与图集">使用示例：精灵与图集</h2>
+<p>示例为集成片段，需要所在页面的头文件与有效的节点/服务上下文。</p>
+<pre><code>// node 为场景中已有的 Boo::Node2D*。
+auto* sprite = static_cast&lt;Boo::UISprite*&gt;(node-&gt;addComponent(&quot;UISprite&quot;));
+sprite-&gt;setSizeMode(Boo::ESizeMode::Custom);
+node-&gt;setSize(128, 128);
+sprite-&gt;setTexture(&quot;images/icon.png&quot;);
+// 图集路径和帧名替换为项目实际导出的值。
+sprite-&gt;setAtlasFrameAsync(&quot;images/ui.atlas&quot;, &quot;button&quot;);</code></pre>
+<h2 id="枚举类型">枚举类型</h2>
+<pre><code>enum class ESizeMode
+    {
+        Raw,
+        Custom,
+    };</code></pre>
+</div></body></html>

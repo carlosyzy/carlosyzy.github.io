@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文档 - Boo Engine</title>
+    <link rel="icon" type="image/png" href="../../images/icon.png">
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/docs.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="../../index.html" class="logo">
+                <img src="../../images/icon.png" alt="Boo Engine" class="logo-icon">
+                <span class="logo-text">Boo Engine</span>
+            </a>
+            <nav class="nav" id="mainNav">
+                <a href="../../index.html" class="nav-link">首页</a>
+                <a href="index.html" class="nav-link active">文档</a>
+                <a href="../history/index.html" class="nav-link">历史</a>
+                <a href="../examples/index.html" class="nav-link">示例</a>
+            </nav>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12h18M3 6h18M3 18h18"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-content docs-layout">
+        <aside class="docs-sidebar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="搜索模块或接口…" aria-label="搜索文档" class="search-input">
+                <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+            </div>
+
+            <nav class="docs-nav" id="docsNav"><section class="nav-group"><h2 class="nav-level-1">入门指南</h2><a class="nav-content nav-level-2" href="#home" data-id="home">文档首页</a><a class="nav-content nav-level-2" href="#core/alpha/alpha" data-id="core/alpha/alpha">Alpha 启动场景</a></section><section class="nav-group"><h2 class="nav-level-1">AI Skill</h2><a class="nav-content nav-level-2" href="#core/ai/overview" data-id="core/ai/overview">Skill 概述</a><a class="nav-content nav-level-2" href="#core/ai/basic" data-id="core/ai/basic">基础 Skill</a><a class="nav-content nav-level-2" href="#core/ai/tools" data-id="core/ai/tools">工具 Skill</a></section><section class="nav-group"><h2 class="nav-level-1">图形渲染</h2><a class="nav-content nav-level-2" href="#core/graphics/render-flow" data-id="core/graphics/render-flow">渲染流程与 Vulkan</a><a class="nav-content nav-level-2" href="#core/graphics/shader" data-id="core/graphics/shader">Shader 系统</a><a class="nav-content nav-level-3" href="#core/graphics/shader-builtin-2d" data-id="core/graphics/shader-builtin-2d">2D 内置 Shader</a><a class="nav-content nav-level-3" href="#core/graphics/shader-push-constant" data-id="core/graphics/shader-push-constant">Push Constant</a><a class="nav-content nav-level-2" href="#core/graphics/material" data-id="core/graphics/material">材质系统</a><a class="nav-content nav-level-3" href="#core/graphics/material-builtin-2d" data-id="core/graphics/material-builtin-2d">2D 内置材质</a><a class="nav-content nav-level-3" href="#core/graphics/material-push-constant" data-id="core/graphics/material-push-constant">Push Constant</a></section><section class="nav-group"><h2 class="nav-level-1">场景系统</h2><a class="nav-content nav-level-2" href="#core/scene/scene" data-id="core/scene/scene">Scene 场景</a><a class="nav-content nav-level-2" href="#core/scene/node-2d" data-id="core/scene/node-2d">Node2D 二维节点</a></section><section class="nav-group"><h2 class="nav-level-1">组件系统</h2><a class="nav-content nav-level-2" href="#core/component/component" data-id="core/component/component">Component 组件基类</a><button class="nav-expandable expanded nav-level-2" data-expand="render" aria-controls="nav-render" aria-expanded="true">渲染组件<span class="expand-icon">›</span></button><div id="nav-render" class="expandable-content show" data-expand="render"><a class="nav-content nav-level-3" href="#core/renderer/camera" data-id="core/renderer/camera">Camera 相机</a><div class="nav-label nav-level-3">UI</div><a class="nav-content nav-level-4" href="#core/renderer/ui/ui-sprite" data-id="core/renderer/ui/ui-sprite">UISprite 精灵</a><a class="nav-content nav-level-4" href="#core/renderer/ui/ui-mask" data-id="core/renderer/ui/ui-mask">UIMask 遮罩</a><a class="nav-content nav-level-4" href="#core/renderer/ui/ui-bmfont-text" data-id="core/renderer/ui/ui-bmfont-text">UIBMFontText 位图文本</a><a class="nav-content nav-level-4" href="#core/renderer/ui/ui-particle" data-id="core/renderer/ui/ui-particle">UIParticle 粒子</a><a class="nav-content nav-level-4" href="#core/renderer/ui/ui-trail" data-id="core/renderer/ui/ui-trail">UITrail 拖尾</a></div><button class="nav-expandable expanded nav-level-2" data-expand="other" aria-controls="nav-other" aria-expanded="true">其他组件<span class="expand-icon">›</span></button><div id="nav-other" class="expandable-content show" data-expand="other"><div class="nav-label nav-level-3">UI</div><a class="nav-content nav-level-4" href="#core/components/ui/ui-button" data-id="core/components/ui/ui-button">UIButton 按钮</a><a class="nav-content nav-level-4" href="#core/components/ui/ui-slider" data-id="core/components/ui/ui-slider">UISlider 滑动组件</a><a class="nav-content nav-level-4" href="#core/components/ui/ui-list-view/ui-list-view" data-id="core/components/ui/ui-list-view/ui-list-view">UIListView 列表</a><a class="nav-content nav-level-4" href="#core/components/ui/ui-list-view/ui-list-view-item" data-id="core/components/ui/ui-list-view/ui-list-view-item">UIListViewItem 列表项</a><a class="nav-content nav-level-4" href="#core/components/ui/ui-input-event-intercept" data-id="core/components/ui/ui-input-event-intercept">UIInputEventIntercept 输入拦截</a></div></section><section class="nav-group"><h2 class="nav-level-1">资产系统</h2><a class="nav-content nav-level-2" href="#core/asset/asset-manager" data-id="core/asset/asset-manager">AssetManager 资产管理器</a><a class="nav-content nav-level-2" href="#core/asset/asset" data-id="core/asset/asset">Asset 资产基类</a><a class="nav-content nav-level-2" href="#core/asset/texture-asset" data-id="core/asset/texture-asset">TextureAsset 纹理</a><a class="nav-content nav-level-2" href="#core/asset/atlas-asset" data-id="core/asset/atlas-asset">AtlasAsset 图集</a><a class="nav-content nav-level-2" href="#core/asset/bmfont-asset" data-id="core/asset/bmfont-asset">BMFontAsset 位图字体</a><a class="nav-content nav-level-2" href="#core/asset/audio-asset" data-id="core/asset/audio-asset">AudioAsset 音频</a><a class="nav-content nav-level-2" href="#core/asset/json-asset" data-id="core/asset/json-asset">JsonAsset JSON 数据</a><a class="nav-content nav-level-2" href="#core/asset/material-asset" data-id="core/asset/material-asset">MaterialAsset 材质</a><a class="nav-content nav-level-2" href="#core/asset/shader-asset" data-id="core/asset/shader-asset">ShaderAsset 着色器</a><a class="nav-content nav-level-2" href="#core/asset/mesh-asset" data-id="core/asset/mesh-asset">MeshAsset 网格数据</a></section><section class="nav-group"><h2 class="nav-level-1">声音系统</h2><a class="nav-content nav-level-2" href="#core/audio/audio-manager" data-id="core/audio/audio-manager">AudioManager 音频管理器</a></section><section class="nav-group"><h2 class="nav-level-1">基础系统</h2><a class="nav-content nav-level-2" href="#core/screen/screen" data-id="core/screen/screen">Screen 屏幕</a><a class="nav-content nav-level-2" href="#core/input/input" data-id="core/input/input">Input 输入</a><a class="nav-content nav-level-2" href="#core/event/event" data-id="core/event/event">Event 事件</a><a class="nav-content nav-level-2" href="#core/scheduler/scheduler-manager" data-id="core/scheduler/scheduler-manager">SchedulerManager 调度器</a></section><section class="nav-group"><h2 class="nav-level-1">跨平台</h2><a class="nav-content nav-level-2" href="#core/platforms/windows" data-id="core/platforms/windows">Windows</a><a class="nav-content nav-level-2" href="#core/platforms/macos" data-id="core/platforms/macos">macOS</a><a class="nav-content nav-level-2" href="#core/platforms/android" data-id="core/platforms/android">Android</a><a class="nav-content nav-level-2" href="#core/platforms/harmonyos" data-id="core/platforms/harmonyos">HarmonyOS</a></section></nav>
+        </aside>
+
+        <div class="docs-content" id="docsContent">
+            <div class="content-placeholder">
+                <div class="placeholder-icon">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                </div>
+                <h2>选择左侧文档开始阅读</h2>
+                <p>点击导航菜单中的任意文档标题来查看详细内容</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="../../index.html">首页</a>
+                <a href="index.html">文档</a>
+                <a href="../history/index.html">历史</a>
+                <a href="../examples/index.html">示例</a>
+            </div>
+            <p>&copy; 2024 Boo Engine. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../../js/app.js"></script>
+    <script src="../../js/docs.js"></script>
+</body>
+</html>

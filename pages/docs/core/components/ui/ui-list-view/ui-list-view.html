@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>UIListView 列表</title><link rel="stylesheet" href="../../../../../../css/docs-content.css"></head><body><div class="doc-container">
+<h1 id="uilistview-列表">UIListView 列表</h1>
+<blockquote>核对日期：2026-12-13。</blockquote>
+<h2 id="概述">概述</h2>
+<p>UIListView 列表 的公开接口以下列当前声明为准。相关资产由资源系统加载，组件由节点生命周期管理。</p>
+<h2 id="头文件">头文件</h2>
+<pre><code>#include &quot;core/components/ui/ui-list-view/ui-list-view.h&quot;</code></pre>
+<h2>API 与参数说明</h2><div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col">接口 / 示例</th><th scope="col">参数与行为</th></tr></thead><tbody><tr><td><code class="api-signature">void initListView(int dataListSize,int startIndex);</code><code class="api-example">initListView(100, 0);</code></td><td>dataListSize 为数据总数，startIndex 为起始索引；按可见区域与缓冲需求组织可复用列表项。</td></tr><tr><td><code class="api-signature">void onCreateItemCallback(std::function&lt;Node2D*()&gt; factory);</code></td><td>factory 为无参工厂，返回 Node2D*；列表用它按需创建 item，并自动补齐 UIListViewItem 组件。</td></tr><tr><td><code class="api-signature">void onActivateItemCallback(std::function&lt;void(UIListViewItem* item,int index)&gt; onActivate);</code></td><td>onActivate 在列表项进入激活状态时接收 item 和实际数据 index，用于填充或刷新条目；不是点击回调。</td></tr><tr><td><code class="api-signature">void onDeactivateItemCallback(std::function&lt;void(UIListViewItem* item,int index)&gt; onDeactivate);</code></td><td>onDeactivate 在列表项离开激活状态时接收 item 和实际数据 index，用于清理条目显示；不是点击回调。</td></tr><tr><td><code class="api-signature">void setLayout(EUIListViewLayout layout);</code><code class="api-example">setLayout(Boo::EUIListViewLayout::Vertical);</code></td><td>layout 为 EUIListViewLayout：Vertical 从上到下，Horizontal 从左到右；可见时立即重新排列，否则等重新启用。</td></tr><tr><td><code class="api-signature">EUIListViewLayout getLayout() const;</code><code class="api-example">getLayout();</code></td><td>返回列表当前布局类型。</td></tr></tbody></table></div><h2 id="枚举类型">枚举类型</h2>
+<pre><code>enum class EUIListViewLayout
+{
+    Vertical,
+    Horizontal,
+};</code></pre>
+</div></body></html>
