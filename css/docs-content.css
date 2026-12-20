@@ -5,7 +5,7 @@
 /* API signatures and examples alongside parameter behavior. */
 .api-table-wrap{max-width:100%;overflow-x:auto;margin:20px 0}
 .api-table{table-layout:fixed;width:100%;margin:0;line-height:1.8}
-.api-table th:first-child,.api-table td:first-child{width:46%}
+.api-table tr > :first-child:nth-last-child(2){width:46%}
 .api-table th,.api-table td{padding:15px 16px;vertical-align:top}
 .api-signature,.api-example{display:block;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
 .api-signature{font-size:12px;background:transparent;padding:0;color:#526077}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>3D 内置材质</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container"><h1>3D 内置材质</h1><blockquote>核对日期：2026-12-20。</blockquote><h2>概述</h2><p>当前内置3D材质为 Unlit，路径为 <code>builtin::unlit.mtl</code>。MeshRenderer 的默认材质与 GLBModel 默认材质使用此资产；蒙皮网格通过 SkinnedMeshRenderer 提供骨架数据。</p><h2>内置 Unlit 材质</h2><p>以下配置来自当前内置材质源码，字段与二维材质使用相同格式：</p><pre><code>{
+        &quot;layer&quot;: 1,
+        &quot;type&quot;: 0,
+        &quot;vert&quot;: &quot;builtin::unlit.vert&quot;,
+        &quot;frag&quot;: &quot;builtin::unlit.frag&quot;,
+        &quot;polygonMode&quot;: 0,
+        &quot;cullMode&quot;: 0,
+        &quot;depthTest&quot;: 1,
+        &quot;depthWrite&quot;: 1,
+        &quot;depthCompareOp&quot;: 1,
+        &quot;stencilTest&quot;: 0,
+        &quot;stencilFrontCompareOp&quot;: 5,
+        &quot;stencilFrontFailOp&quot;: 0,
+        &quot;stencilFrontDepthFailOp&quot;: 0,
+        &quot;stencilFrontPassOp&quot;: 0,
+        &quot;stencilBackCompareOp&quot;: 5,
+        &quot;stencilBackFailOp&quot;: 0,
+        &quot;stencilBackDepthFailOp&quot;: 0,
+        &quot;stencilBackPassOp&quot;: 0,
+        &quot;colorBlend&quot;: 1,
+        &quot;srcColorBlendFactor&quot;: 4,
+        &quot;dstColorBlendFactor&quot;: 6,
+        &quot;colorBlendOp&quot;: 0,
+        &quot;srcAlphaBlendFactor&quot;: 0,
+        &quot;dstAlphaBlendFactor&quot;: 6,
+        &quot;alphaBlendOp&quot;: 0,
+        &quot;properties&quot;: [ 
+        
+        ], 
+        &quot;textures&quot;: [
+            {
+                &quot;name&quot;: &quot;mainTexture&quot;,
+                &quot;path&quot;: &quot;&quot;
+            }
+        ]
+    }</code></pre><h2>关键参数</h2><div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col" style="width:22%">字段</th><th scope="col" style="width:26%">当前值</th><th scope="col" style="width:52%">说明</th></tr></thead><tbody><tr><td>layer</td><td>1</td><td>3D渲染层</td></tr><tr><td>type</td><td>0</td><td>Opaque 渲染类型</td></tr><tr><td>vert / frag</td><td>builtin::unlit.vert / builtin::unlit.frag</td><td>配套3D内置 Shader</td></tr><tr><td>depthTest / depthWrite</td><td>1 / 1</td><td>开启深度测试与深度写入</td></tr><tr><td>depthCompareOp</td><td>1</td><td>Less 深度比较</td></tr><tr><td>cullMode</td><td>0</td><td>不剔除面</td></tr><tr><td>stencilTest</td><td>0</td><td>关闭模板测试</td></tr><tr><td>colorBlend</td><td>1</td><td>开启混合，具体因子见配置</td></tr><tr><td>textures</td><td>mainTexture</td><td>主纹理槽</td></tr><tr><td>properties</td><td>空数组</td><td>默认不声明额外材质属性</td></tr></tbody></table></div><h2>使用方式</h2><pre><code>renderer-&gt;setMaterial(&quot;builtin::unlit.mtl&quot;);
+renderer-&gt;setTexture(texture);</code></pre><p>为不同子网格指定材质可使用 setMaterial(index, path)。GLBModel 的第二个参数可覆盖默认材质路径。需要自定义渲染效果时以该格式建立项目材质，并为 vert、frag 提供匹配的 SPIR-V 资源。</p><h2>源码位置</h2><p><code>engine/core/asset/builtin/asset-builtin-material-unlit.h</code></p></div></body></html>

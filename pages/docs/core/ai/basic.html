@@ -2,20 +2,20 @@
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>基础 Skill</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container">
 <h1>基础 Skill</h1>
 <blockquote>核对日期：2026-12-15。</blockquote>
-<p>基础 skill 位于 <code>ai/basic</code>，按引擎模块划分，共 12 个。每个 skill 都包含输入和输出示例（<code>examples/</code>）、公开接口说明（<code>resources/api.md</code>）和本模块的踩坑记录（<code>resources/pitfalls.md</code>），下表只列出除此之外的内容。</p>
+<p>基础 skill 位于 <code>ai/basic</code>，按引擎模块划分，共 13 个。每个 skill 都包含输入和输出示例（<code>examples/</code>）、公开接口说明（<code>resources/api.md</code>）和本模块的踩坑记录（<code>resources/pitfalls.md</code>），下表只列出除此之外的内容。</p>
 <div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col" style="width:20%">Skill</th><th scope="col" style="width:42%">用途</th><th scope="col">其他内容</th></tr></thead><tbody>
 <tr><td><code>boo</code></td><td>引入 <code>boo.h</code> 访问 Boo 全局模块，使用 Screen 做屏幕适配。</td><td>资源：<code>screen.h</code> 接口说明。</td></tr>
 <tr><td><code>game</code></td><td>配置引擎启动、切换场景、使用调度器与主循环投递任务。</td><td>资源：<code>scheduler-manager.h</code> 接口说明、启动配置专题 <code>startup.md</code>。<br>模板：<code>setting.json</code>。</td></tr>
 <tr><td><code>scene</code></td><td>组织 Scene、Node2D、Node3D 及节点生命周期。</td><td>资源：<code>node.h</code>、<code>node-2d.h</code>、<code>node-3d.h</code>、<code>node-type.h</code> 接口说明。<br>模板：<code>scene.h</code>。</td></tr>
 <tr><td><code>component</code></td><td>实现、注册和挂载自定义组件。</td><td>模板：<code>component.h</code>、<code>component.cpp</code>。</td></tr>
-<tr><td><code>renderer</code></td><td>配置相机，使用精灵、图集帧、位图文字、遮罩、粒子与拖尾渲染组件。</td><td>资源：各渲染组件的接口说明、拖尾专题 <code>trail.md</code>。</td></tr>
-<tr><td><code>components</code></td><td>使用 <code>core/components</code> 下的内置组件：UIButton、UISlider、UIInputEventIntercept、UIListView、UIListViewItem、EditorCamera。</td><td>资源：各组件的接口说明、虚拟列表专题 <code>list-view.md</code>。</td></tr>
+<tr><td><code>renderer</code></td><td>配置 3D 相机、MeshRenderer、SkinnedMeshRenderer，使用精灵、图集帧、位图文字、遮罩、粒子与拖尾渲染组件。</td><td>资源：各渲染组件的接口说明、拖尾专题 <code>trail.md</code>。</td></tr>
+<tr><td><code>components</code></td><td>使用 <code>core/components</code> 下的内置组件：UIButton、UISlider、UIInputEventIntercept、UIListView、UIListViewItem、EditorCamera、GLBModel。</td><td>资源：各组件的接口说明、虚拟列表专题 <code>list-view.md</code>。</td></tr>
 <tr><td><code>asset</code></td><td>加载纹理、图集、JSON、位图字体、音频、着色器和材质资源，管理同步加载与分帧异步加载。</td><td>资源：各资源类型的接口说明。</td></tr>
 <tr><td><code>input</code></td><td>处理鼠标、滚轮、节点触摸与输入拦截。</td><td>资源：<code>input-type.h</code> 类型说明。</td></tr>
 <tr><td><code>event</code></td><td>监听和发出无参、整数及字符串事件。</td><td>无。</td></tr>
 <tr><td><code>audio</code></td><td>播放与清理背景音乐、音效并调整音量。</td><td>资源：<code>audio.h</code>、<code>audio-music.h</code> 接口说明。</td></tr>
 <tr><td><code>util</code></td><td>使用 <code>core/util</code> 下的工具类：LocalUtil、TimeUtil、JsonUtil、FileUtil、FmtUtil、UuidUtil、SdfUtil。</td><td>资源：各工具类的接口说明。</td></tr>
 <tr><td><code>graphics</code></td><td>配置 JSON 格式的材质、纹理槽和材质属性；编写 GLSL 着色器：顶点输入布局、纹理绑定和 push constant 属性，并编译为 SPIR-V。</td><td>资源：内置 2D 着色器专题 <code>builtin-2d.md</code>、属性布局专题 <code>push-constant.md</code>。<br>模板：内置 UI 材质 <code>ui.mtl.json</code>、闪烁片元着色器 <code>blink.frag</code>。</td></tr>
-</tbody></table></div>
+<tr><td><code>animation</code></td><td>节点 TRS、GLB 骨骼动画、循环、调速、时间定位与绑定。</td><td>resources/api.md、示例与踩坑记录。</td></tr></tbody></table></div>
 <p>模块之间的参考内容会互相链接，例如 <code>boo</code> 的屏幕适配会引用 <code>game</code> 的启动配置。跨模块的通用约定见 <code>ai/pitfalls.md</code>。</p>
 </div></body></html>
