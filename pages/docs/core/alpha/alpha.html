@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Alpha 启动场景</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container">
-<h1 id="alpha-启动场景">Alpha 启动场景</h1>
-<blockquote>核对日期：2026-12-13。</blockquote>
-<h2>概述</h2>
-<p>启动页由引擎管理，无需业务代码干预，启动场景的显示时长完全由项目配置决定。</p>
-<h2>配置设置</h2>
-<p>在 <code>Project/setting.json</code> 中通过 <code>AlphaTime</code> 字段设置启动场景的显示时长，单位秒：</p>
-<pre><code>{
-    "AlphaTime": 3.0
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>项目配置 - setting.json</title><link rel="stylesheet" href="../../../../css/docs-content.css"></head><body><div class="doc-container"><h1 id="project-setting">项目配置</h1><blockquote>核对日期：2026-12-20。以当前 setting.json、Game::_initSetting 和 Screen 实现为准。</blockquote>
+<h2>配置文件位置</h2><p>项目源文件为 <code>Project/setting.json</code>，与 <code>Project/src/</code>、<code>Project/assets/</code> 同级。各平台构建脚本将配置与资源复制到运行目录，引擎启动时由 AssetManager 读取。修改源配置后应重新执行对应平台的资源准备 / 构建流程，再重新启动程序。</p>
+<h2>完整示例</h2><p>以下是当前 MyDream 项目的配置，可直接作为 JSON 格式参考：</p><pre><code>{
+    &quot;BooEngine&quot;: &quot;v1.0.1&quot;,
+    &quot;AlphaTime&quot;: 0.1,
+    &quot;Project&quot;: {
+        &quot;name&quot;: &quot;MyDream&quot;,
+        &quot;uiWidth&quot;: 1280,
+        &quot;uiHeight&quot;: 720,
+        &quot;uiFitMode&quot;: 1,
+        &quot;fps&quot;: 60
+    }
 }</code></pre>
-<p>引擎启动时读取该配置并初始化启动场景，显示指定时长后自动进入主场景。启动页的背景与 Logo 由引擎管理，头文件未提供公开的设置接口，不要调用旧教程中的假定接口。</p>
+<h2>每个字段的作用与可设置值</h2><div class="api-table-wrap"><table class="api-table"><thead><tr><th scope="col" style="width:22%">字段</th><th scope="col" style="width:12%">类型</th><th scope="col" style="width:18%">缺省值</th><th scope="col" style="width:48%">作用、可设置值与处理规则</th></tr></thead><tbody><tr><td><code>BooEngine</code></td><td>字符串</td><td><code>&quot;v1.0.0&quot;</code></td><td>引擎版本标记，例如 <code>"v1.0.1"</code>。当前代码读取此值，但未据此校验兼容性、下载或切换引擎版本。</td></tr><tr><td><code>AlphaTime</code></td><td>数字（秒）</td><td><code>0.3</code></td><td>启动场景显示时长。填写正数，如 <code>0.1</code>、<code>0.3</code>、<code>1</code>、<code>3</code>；不设固定上限。小于或等于 0 时改为 <code>0.01</code>，不会关闭启动页。达到时长后触发 <code>EventEngine_Launch</code>，由项目启动回调创建业务场景。</td></tr><tr><td><code>Project</code></td><td>JSON 对象</td><td><code>空对象 {}</code></td><td>项目配置容器，内部字段如下。构建脚本需要有效的 name；其余缺省行为由引擎分别处理。</td></tr><tr><td><code>Project.name</code></td><td>字符串</td><td><code>构建脚本无默认值</code></td><td>项目资源目录名，例如 <code>"MyDream"</code>。构建时用于组织 <code>MyDream/setting.json</code> 和 <code>MyDream/assets/</code>。须为非空合法目录名，建议只用字母、数字、连字符或下划线；不要用路径分隔符或 <code>..</code>。应与平台入口 <code>Engine("MyDream")</code> 的名称保持一致；仅改 JSON 不会改动入口名称、可执行文件名或窗口标题。</td></tr><tr><td><code>Project.uiWidth</code></td><td>整数</td><td><code>100</code></td><td>UI 设计宽度，填写大于 0 的整数，例如 <code>1280</code>。用于设计坐标及适配计算，不是桌面窗口宽度。当前代码不会把非法的零或负值自动修正为有效尺寸。</td></tr><tr><td><code>Project.uiHeight</code></td><td>整数</td><td><code>100</code></td><td>UI 设计高度，填写大于 0 的整数，例如 <code>720</code>。与 uiWidth 一起定义 UI 设计尺寸，不是设备物理分辨率。</td></tr><tr><td><code>Project.uiFitMode</code></td><td>整数</td><td><code>0</code></td><td>UI 适配模式，可设置以下整数：<br><code>0 · None</code>：不缩放，X、Y 缩放比例均为 1，不按设计尺寸自动铺满屏幕。<br><code>1 · Width</code>：等比适配宽度，X、Y 均按“屏幕宽度 ÷ 设计宽度”缩放；较矮的屏幕可能裁切上下内容，较高的屏幕可视设计高度增加。<br><code>2 · Height</code>：等比适配高度，X、Y 均按“屏幕高度 ÷ 设计高度”缩放；较窄的屏幕可能裁切左右内容，较宽的屏幕可视设计宽度增加。<br><code>3 · Full</code>：X、Y 分别按屏幕与设计尺寸的宽度、高度比例缩放，铺满屏幕；宽高比不一致时会拉伸。<br>当前代码直接转换为枚举，不对其他数值报错或校正。</td></tr><tr><td><code>Project.fps</code></td><td>整数（帧/秒）</td><td><code>60</code></td><td>目标主循环帧率，填写 <code>1～120</code> 的整数，如 <code>30</code>、<code>60</code>、<code>120</code>。小于或等于 0 时回退为 60，大于 120 时限制为 120。实际帧率还取决于硬件与场景开销。</td></tr></tbody></table></div>
 </div></body></html>
